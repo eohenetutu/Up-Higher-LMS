@@ -10,6 +10,10 @@ Five database tables have RLS enabled and direct client privileges revoked. Secu
 
 Database migrations 001–004 were applied in order. Migration 005 (`database/005_learner_response.sql`) adds learner Accept score / Contest a mark, records the marker's name on returned feedback, and lets a facilitator reopen returned marking; it only replaces `fc_session` and `fc_write`, so it is safe to run once on the live database. `database/verify_005.sql` checks it and rolls back its test data. Migration 003 corrects roster filtering; 004 restores Unicode source text and rejects null/negative revisions. Do not rerun initial creation/seeding against an existing database. `preview/` preserves the old browser-only demonstration for regression checks; it is not deployed.
 
+## Dashboards and leaderboard (migration 009)
+
+`database/009_dashboards.sql` adds one read-only function, `fc_dashboard()`; run it once after 008. Learners land on **My progress**: running total, rank, sessions counted, attendance, the top 5 of the leaderboard and their own rank. Teachers and the admin land on **Dashboard**: the full leaderboard, a per-session summary and a learner-by-session score grid. Only scores the learner has accepted count towards totals and ranks; dropped learners leave the ranking but keep their records. `database/verify_009.sql` checks it and rolls back its test data.
+
 ## Validation
 
 `npm test` verifies the original course/model regression cases. `npm run build` creates the three-file static deployment. `database/verify.sql` was run successfully in Supabase, using temporary test identities under the authenticated database role and rolling back all test data. It exercises release restrictions, learner isolation, private feedback and reviews, rubric bounds, stale writes, revisions and unenrolled-user rejection. Anonymous HTTP calls to tables and the catalogue returned 401/42501. Local browser QA verified the real sign-in screen.
