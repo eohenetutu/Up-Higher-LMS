@@ -8,7 +8,7 @@ Email magic-link/code sign-in, enrolment, server-controlled releases, online dra
 
 Five database tables have RLS enabled and direct client privileges revoked. Security-definer RPCs with fixed search paths enforce verified active membership, ownership, roles, release rules, input validation and optimistic revisions. Only the public publishable key is bundled; there is no service-role key or account password in the application. Questions are fetched after authorisation and excluded from static deployment assets.
 
-Database migrations 001–004 were applied in order. Migration 003 corrects roster filtering; 004 restores Unicode source text and rejects null/negative revisions. Do not rerun initial creation/seeding against an existing database. `preview/` preserves the old browser-only demonstration for regression checks; it is not deployed.
+Database migrations 001–004 were applied in order. Migration 005 (`database/005_learner_response.sql`) adds learner Accept score / Contest a mark, records the marker's name on returned feedback, and lets a facilitator reopen returned marking; it only replaces `fc_session` and `fc_write`, so it is safe to run once on the live database. `database/verify_005.sql` checks it and rolls back its test data. Migration 003 corrects roster filtering; 004 restores Unicode source text and rejects null/negative revisions. Do not rerun initial creation/seeding against an existing database. `preview/` preserves the old browser-only demonstration for regression checks; it is not deployed.
 
 ## Validation
 
