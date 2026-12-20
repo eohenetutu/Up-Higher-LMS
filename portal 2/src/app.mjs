@@ -2,7 +2,7 @@ import {createClient} from '@supabase/supabase-js';
 const client=createClient('https://aokqmzyoowrweqfeovnc.supabase.co','sb_publishable_M0ymHXC-ptlJBIRNzJb3Nw_NKHFYU2P');
 const app=document.querySelector('#app'),nav=document.querySelector('#nav');
 let state,role,page='overview',selected,assignment,catalogue=[],activeSession='00',user,busy=false,dirty=false;
-let limits=[],rank='learner',contests=[],people=null;
+let limits=[],rank='learner',contests=[],people=null,dash=null;
 const isAdmin=()=>rank==='admin',space=()=>isAdmin()?'Admin':'Teacher';
 const roleLabel=r=>({admin:'Admin',teacher:'Teacher'}[r]||'Learner');
 const access=r=>r.mode==='all'||(r.mode==='selected'&&r.selected.includes(user.id))||(r.mode==='scheduled'&&Date.now()>=Date.parse(r.openAt));
@@ -116,15 +116,15 @@ function review(){const r=state.reviews[state.meeting]||{};
 }
 function render(){
  document.querySelector('#error').hidden=true;
- const teacher=role==='facilitator',menu=teacher?[['overview','Overview'],['members','People'],['assignments','Assignments'],['submissions','Marking & feedback'+(contests.length?' ('+contests.length+')':'')],['attendance','Attendance'],['review','Teaching review'],['profile','My name']]:[['sessions','My sessions'],['assignment','Weekly assignment'],['profile','My name']];
+ const teacher=role==='facilitator',menu=teacher?[['dashboard','Dashboard'],['overview','Overview'],['members','People'],['assignments','Assignments'],['submissions','Marking & feedback'+(contests.length?' ('+contests.length+')':'')],['attendance','Attendance'],['review','Teaching review'],['profile','My name']]:[['progress','My progress'],['sessions','My sessions'],['assignment','Weekly assignment'],['profile','My name']];
  nav.innerHTML=menu.map(([id,label])=>`<button data-go="${id}" class="${page===id||(page==='mark'&&id==='submissions')?'active':''}" ${page===id?'aria-current="page"':''}>${label}</button>`).join('');
- if(!teacher&&!['sessions','assignment','profile'].includes(page))page='sessions';
- if(teacher)({overview,members,assignments,submissions,mark,attendance,review,profile}[page]||overview)();else if(page==='assignment')learnerAssignment();else if(page==='profile')profile();else learnerHome();
- app.insertAdjacentHTML('afterbegin',`<div class="form-row"><label for="session-picker">Current session</label><select id="session-picker">${catalogue.map(a=>`<option value="${a.session}" ${a.session===activeSession?'selected':''}>${a.session} · ${esc(a.title)}</option>`).join('')}</select></div>`);document.querySelector('#session-picker').onchange=e=>chooseSession(e.target.value);
+ if(!teacher&&!['progress','sessions','assignment','profile'].includes(page))page='progress';
+ if(teacher)({dashboard:staffDashboard,overview,members,assignments,submissions,mark,attendance,review,profile}[page]||overview)();else if(page==='progress')learnerDashboard();else if(page==='assignment')learnerAssignment();else if(page==='profile')profile();else learnerHome();
+ if(!['dashboard','progress'].includes(page)){app.insertAdjacentHTML('afterbegin',`<div class="form-row"><label for="session-picker">Current session</label><select id="session-picker">${catalogue.map(a=>`<option value="${a.session}" ${a.session===activeSession?'selected':''}>${a.session} · ${esc(a.title)}</option>`).join('')}</select></div>`);document.querySelector('#session-picker').onchange=e=>chooseSession(e.target.value);}
  document.querySelectorAll('form').forEach(form=>form.addEventListener('input',()=>{dirty=true;}));
 
  document.querySelectorAll('[data-session]').forEach(b=>b.onclick=()=>chooseSession(b.dataset.session));
- document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(!mayLeave())return;safe(async()=>{await loadSession(activeSession);await refreshCatalogue();if(b.dataset.go==='members')people=await rpc('fc_people');dirty=false;page=b.dataset.go;render();window.scrollTo(0,0);});});
+ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(!mayLeave())return;safe(async()=>{await loadSession(activeSession);await refreshCatalogue();if(b.dataset.go==='members')people=await rpc('fc_people');if(['dashboard','progress'].includes(b.dataset.go))dash=await rpc('fc_dashboard');dirty=false;page=b.dataset.go;render();window.scrollTo(0,0);});});
  document.querySelectorAll('[data-contest]').forEach(b=>b.onclick=()=>{if(!mayLeave())return;const [sid,email]=b.dataset.contest.split('|');safe(async()=>{await loadSession(sid);dirty=false;selected=email;page='mark';render();window.scrollTo(0,0);});});
  document.querySelectorAll('[data-mark]').forEach(b=>b.onclick=()=>{if(!mayLeave())return;selected=b.dataset.mark;page='mark';render();window.scrollTo(0,0);});
 }
@@ -156,6 +156,56 @@ function members(){if(!people){safe(async()=>{people=await rpc('fc_people');rend
  document.querySelectorAll('[data-remove-teacher]').forEach(b=>b.onclick=()=>manage('remove_teacher',{email:b.dataset.removeTeacher},'Teacher removed. Marks they returned still show their name.'));
  document.querySelectorAll('[data-restore-teacher]').forEach(b=>b.onclick=()=>manage('restore_teacher',{email:b.dataset.restoreTeacher},'Teacher restored.'));
 }
+// Dashboards and leaderboard. Only scores the learner has accepted count towards the running total.
+const num=n=>Number(n||0).toLocaleString('en-GB',{maximumFractionDigits:1});
+const ordinal=n=>{const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0]);};
+const meter=(value,max,label)=>`<div class="meter" role="img" aria-label="${esc(label)}"><span style="width:${max?Math.min(100,Math.round(value/max*100)):0}%"></span></div>`;
+function needDashboard(){if(dash)return false;safe(async()=>{dash=await rpc('fc_dashboard');render();});app.innerHTML='<p class="muted">Loading…</p>';return true;}
+function leaderboardTable(rows,staff){
+ if(!rows.length)return '<div class="empty"><h2>No scores yet</h2><p class="muted">The leaderboard fills up as learners accept their returned marks.</p></div>';
+ return `<div class="table-wrap"><table class="leaderboard"><thead><tr><th>Rank</th><th>Learner</th><th>Running total</th>${staff?'<th>Sessions counted</th>':''}</tr></thead><tbody>${rows.map(r=>`<tr class="${r.you?'you':''}"><td>${ordinal(r.rank)}</td><td>${esc(r.name)}${r.you?' '+badge('You','green'):''}</td><td>${num(r.total)}${staff&&r.outOf?` <span class="small muted">of ${num(r.outOf)}</span>`:''}</td>${staff?`<td>${r.accepted}</td>`:''}</tr>`).join('')}</tbody></table></div>`;}
+function learnerSessionStatus(x){
+ if(x.score!=null)return badge('Counted','green');
+ if(x.status==='returned'&&x.response==='contested')return badge('Contested · not counted yet','red');
+ if(x.status==='returned')return badge('Waiting for you to accept');
+ if(x.status==='submitted')return badge('With your facilitator');
+ if(x.status==='revision_requested')return badge('Revision requested');
+ if(x.status==='draft')return badge('Draft saved','gray');
+ return x.open?badge('Available'):badge('Not yet released','gray');}
+function learnerDashboard(){if(needDashboard())return;
+ const me=dash.me||{},rows=dash.mySessions||[],inTop=dash.leaderboard.some(r=>r.you);
+ app.innerHTML=header('Learner space','Your progress','Your running total counts every score you have accepted. Keep growing, week by week.')+
+ `<div class="grid dash-grid"><div class="stat"><b>${num(me.total)}</b><span>Running total${me.outOf?' (out of '+num(me.outOf)+')':''}</span></div>
+ <div class="stat"><b>${me.rank?ordinal(me.rank):'–'}</b><span>Your rank of ${dash.classSize} learners</span></div>
+ <div class="stat"><b>${me.accepted||0} / ${dash.sessionCount}</b><span>Sessions counted</span>${meter(me.accepted,dash.sessionCount,(me.accepted||0)+' of '+dash.sessionCount+' sessions counted')}</div>
+ <div class="stat"><b>${me.meetings?me.attended+' / '+me.meetings:'–'}</b><span>Live sessions attended</span></div></div>
+ ${me.awaitingAccept?`<div class="notice"><strong>${me.awaitingAccept} returned mark${me.awaitingAccept===1?' is':'s are'} not in your total yet.</strong> Open the session, read your feedback and choose Accept score to add it. A contested mark is added once you accept it.</div>`:''}
+ <div class="split dash-split"><div class="panel"><div class="section-head" style="margin-top:0"><h2>Leaderboard</h2>${badge('Top 5')}</div>${leaderboardTable(dash.leaderboard,false)}
+ ${me.rank&&!inTop?`<p class="your-rank">You are <strong>${ordinal(me.rank)}</strong> of ${dash.classSize} with ${num(me.total)} points.</p>`:''}
+ <p class="help">Ranks use accepted scores only. Learners with the same total share a rank.</p></div>
+ <div class="panel"><h2>Session by session</h2><div class="rows">${rows.filter(x=>x.open||x.status).map(x=>`<div class="row"><span class="session-number">${esc(x.session)}</span><div class="row-main"><h3>${esc(x.title)}</h3>${x.score!=null?meter(x.score,x.max,x.score+' out of '+x.max)+`<p>${num(x.score)} / ${num(x.max)}</p>`:x.returnedScore!=null?`<p>Returned score ${num(x.returnedScore)} / ${num(x.max)}</p>`:''}</div>${learnerSessionStatus(x)}<button class="ghost" data-session="${esc(x.session)}">View</button></div>`).join('')||'<p class="muted">Your sessions will appear here once your facilitator releases them.</p>'}</div></div></div>`;
+}
+function cell(x){
+ if(!x)return '<td class="cell muted">·</td>';
+ if(x.score!=null)return `<td class="cell counted" title="Accepted: ${num(x.score)} of ${num(x.max)}">${num(x.score)}</td>`;
+ if(x.status==='returned'&&x.response==='contested')return `<td class="cell contested" title="Contested: ${num(x.returnedScore)} of ${num(x.max)}, not counted">${num(x.returnedScore)}!</td>`;
+ if(x.status==='returned')return `<td class="cell pending" title="Returned: ${num(x.returnedScore)} of ${num(x.max)}, waiting for the learner to accept">${num(x.returnedScore)}*</td>`;
+ if(x.status==='submitted')return '<td class="cell waiting" title="Submitted, waiting for marking">M</td>';
+ if(x.status==='revision_requested')return '<td class="cell waiting" title="Revision requested">R</td>';
+ if(x.status==='draft')return '<td class="cell muted" title="Draft saved, not submitted">d</td>';
+ return '<td class="cell muted">·</td>';}
+function staffDashboard(){if(needDashboard())return;
+ const current=dash.learners.filter(l=>l.active&&!l.dropped),awaitMark=dash.sessions.reduce((a,s)=>a+s.awaiting,0),awaitAccept=current.reduce((a,l)=>a+l.awaitingAccept,0);
+ const avg=current.length?current.reduce((a,l)=>a+Number(l.total),0)/current.length:0,live=dash.sessions.filter(s=>s.mode!=='closed'||s.submitted);
+ app.innerHTML=header(space()+' / Dashboard','Class progress','Running totals count only scores that learners have accepted. Returned marks still waiting for acceptance are marked with *.')+
+ `<div class="grid dash-grid"><div class="stat"><b>${current.length}</b><span>Current learners</span></div><div class="stat"><b>${awaitMark}</b><span>Waiting for marking</span></div><div class="stat"><b>${awaitAccept}</b><span>Returned, waiting for the learner to accept</span></div><div class="stat"><b>${num(avg)}</b><span>Average running total</span></div></div>
+ ${contests.length?contestInbox():''}
+ <div class="section-head"><h2>Leaderboard</h2>${badge(dash.leaderboard.length+' ranked')}</div><div class="panel">${leaderboardTable(dash.leaderboard,true)}<p class="help">Learners see only the top 5 and their own rank. Dropped learners are left out of the ranking but keep their records.</p></div>
+ <div class="section-head"><h2>Sessions</h2></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Session</th><th>Release</th><th>Submitted</th><th>To mark</th><th>Returned</th><th>Accepted</th><th>Average accepted score</th></tr></thead><tbody>${(live.length?live:dash.sessions.slice(0,1)).map(s=>`<tr><td>${esc(s.session)} · ${esc(s.title)}</td><td>${s.mode==='closed'?badge('Closed','gray'):badge(title(s.mode))}</td><td>${s.submitted}</td><td>${s.awaiting?badge(String(s.awaiting),'red'):0}</td><td>${s.returned}</td><td>${s.accepted}</td><td>${s.average!=null?num(s.average)+' / '+num(s.max):'–'}</td></tr>`).join('')}</tbody></table></div>${live.length<dash.sessions.length?`<p class="help">${dash.sessions.length-live.length} closed session${dash.sessions.length-live.length===1?'':'s'} with no submissions are not shown.</p>`:''}</div>
+ <div class="section-head"><h2>Every learner, every session</h2></div><div class="panel"><div class="table-wrap"><table class="matrix"><thead><tr><th>Learner</th><th>Total</th><th>Attended</th>${dash.sessions.map(s=>`<th title="${esc(s.title)}">${esc(s.session)}</th>`).join('')}</tr></thead><tbody>${dash.learners.map(l=>`<tr class="${l.active&&!l.dropped?'':'dropped'}"><td>${esc(l.name)} ${l.dropped?badge('Dropped','gray'):!l.active?badge('Access off','gray'):''}</td><td>${num(l.total)}</td><td>${l.meetings?l.attended+'/'+l.meetings:'–'}</td>${dash.sessions.map(s=>cell(l.sessions?.[s.session])).join('')}</tr>`).join('')||`<tr><td colspan="${dash.sessions.length+3}">No learners yet.</td></tr>`}</tbody></table></div>
+ <p class="help legend"><b>7</b> accepted score · <b>7*</b> returned, not yet accepted · <b>7!</b> contested · <b>M</b> waiting for marking · <b>R</b> revision requested · <b>d</b> draft · <b>·</b> not started</p></div>`;
+}
+
 function profile(){const who=role==='facilitator'?space():'Learner';
  app.innerHTML=header(who+' / My name','Your name','This is how your name appears in the portal.'+(role==='facilitator'?' Learners see it on every mark you return.':' Your teachers see it beside your work.'))+
  `<form id="profile-form" class="panel" style="max-width:540px"><label for="my-name">Your name</label><input id="my-name" name="name" required maxlength="100" value="${esc(user.name)}"><div class="actions"><button>Save my name</button></div><p class="help">Only you can change your name.</p></form>`;
@@ -172,7 +222,7 @@ async function start(){
  const {data:{session},error}=await client.auth.getSession();if(error)throw error;
  if(!session){login();return;}
  document.querySelector('#signout').hidden=false;
- await refreshCatalogue();if(isAdmin())people=await rpc('fc_people');await loadSession(activeSession);page=role==='facilitator'?'overview':'sessions';render();
+ await refreshCatalogue();if(isAdmin())people=await rpc('fc_people');await loadSession(activeSession);dash=await rpc('fc_dashboard');page=role==='facilitator'?'dashboard':'progress';render();
 }
 document.querySelector('#signout').onclick=()=>{if(!mayLeave())return;safe(async()=>{const {error}=await client.auth.signOut();if(error)throw error;dirty=false;login('You have signed out.');});};
 await safe(start);
