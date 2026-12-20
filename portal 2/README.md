@@ -1,0 +1,30 @@
+# DWC Foundational Class portal
+
+Connected to Supabase project `aokqmzyoowrweqfeovnc` on 3 December 2026. All 17 sessions (00–16) are loaded, initially closed. The owner email is enrolled as facilitator; no real learner accounts or responses have been added.
+
+## Implemented
+
+Email magic-link/code sign-in, enrolment, server-controlled releases, online drafts and submissions, per-question marking, private marking drafts, returned feedback, revision history, attendance and teaching reviews. Learners see only their own records. Session 01 has mark limits 3/3/2/2; other sessions 3/2/3/2. Ghana time is used for deadlines.
+
+Five database tables have RLS enabled and direct client privileges revoked. Security-definer RPCs with fixed search paths enforce verified active membership, ownership, roles, release rules, input validation and optimistic revisions. Only the public publishable key is bundled; there is no service-role key or account password in the application. Questions are fetched after authorisation and excluded from static deployment assets.
+
+Database migrations 001–004 were applied in order. Migration 003 corrects roster filtering; 004 restores Unicode source text and rejects null/negative revisions. Do not rerun initial creation/seeding against an existing database. `preview/` preserves the old browser-only demonstration for regression checks; it is not deployed.
+
+## Validation
+
+`npm test` verifies the original course/model regression cases. `npm run build` creates the three-file static deployment. `database/verify.sql` was run successfully in Supabase, using temporary test identities under the authenticated database role and rolling back all test data. It exercises release restrictions, learner isolation, private feedback and reviews, rubric bounds, stale writes, revisions and unenrolled-user rejection. Anonymous HTTP calls to tables and the catalogue returned 401/42501. Local browser QA verified the real sign-in screen.
+
+Real email delivery and a full browser sign-in/submission workflow have not yet been verified. Database-role tests do not replace those launch checks.
+
+## Remaining launch setup
+
+1. Configure a production email sender (custom SMTP). The current Supabase default sender is limited to project-team emails.
+2. Decide the learner hosting/access route: this Site remains owner-private and its outer ChatGPT gate conflicts with email-only learner access. Do not change the audience silently.
+3. Verify sign-in with two enrolled test learners, submission across devices, facilitator marking and returned feedback through the actual browser.
+4. Enrol the real learner roster and release the relevant session.
+
+The Supabase Site URL is configured to the current hosted portal root. Update it and permitted redirects if hosting changes. No assignment or attendee information should be sent in email links.
+
+## Development
+
+Run `npm ci --ignore-scripts --cache /tmp/foundclass-npm-cache`, `npm test`, then `npm run build`. Only `.openai/hosting.json` and `dist/` belong in the deployment archive. Account credentials must stay outside the source repository and deployment.

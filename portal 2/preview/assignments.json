@@ -1,0 +1,652 @@
+[
+  {
+    "id": "session-00",
+    "unit": "U01",
+    "session": "00",
+    "title": "Called to grow in Christ",
+    "version": "0.2",
+    "durationMinutes": "15–20",
+    "totalMarks": 10,
+    "instructions": "Complete these four questions after the teaching session. Answer in your own words. About 150–250 words in total is a guide, not a requirement. Save a draft if you need to return later, then submit before the deadline shown by your facilitator.",
+    "questions": [
+      {
+        "id": "q1",
+        "title": "Understanding Christian maturity",
+        "prompt": "Using Hebrews 5:11–14, explain Christian maturity in your own words. How does practice help someone develop discernment?",
+        "marks": 3,
+        "minutes": "4",
+        "hint": "About 2–3 sentences."
+      },
+      {
+        "id": "q2",
+        "title": "Building on the foundation",
+        "prompt": "What does the foundation illustration help you understand about Hebrews 6:1–3? Explain why the basic teachings remain important as a Christian grows.",
+        "marks": 2,
+        "minutes": "3",
+        "hint": "About 2 sentences."
+      },
+      {
+        "id": "q3",
+        "title": "Kojo’s decision",
+        "prompt": "Kojo has just started work. His supervisor asks him to record a task as completed although it is unfinished. Kojo wants to make a good impression and fears disappointing the supervisor. Using Ephesians 4:25, explain a principle that should guide him and one truthful, respectful action he could take. Who could help if the pressure continues?",
+        "marks": 3,
+        "minutes": "5–6",
+        "hint": "About 3–4 sentences."
+      },
+      {
+        "id": "q4",
+        "title": "One practice for this week",
+        "prompt": "Choose a short Bible passage and one action you will practise this week. State when you will do it and how you will review your progress or seek support.",
+        "marks": 2,
+        "minutes": "3–4",
+        "hint": "About 2–3 sentences. You may keep private details out."
+      }
+    ]
+  },
+  {
+    "id": "session-01",
+    "chapter": "02",
+    "session": "01",
+    "title": "Repentance and assurance of salvation",
+    "version": "0.1",
+    "durationMinutes": "15–20",
+    "totalMarks": 10,
+    "instructions": "Complete after teaching. Use the NKJV and answer in your own words. About 150–250 words in total is a guide. Use the submission route and deadline announced by your facilitator. Personal details may remain private.",
+    "questions": [
+      {
+        "id": "q1",
+        "title": "Repentance and dead works",
+        "prompt": "Using Mark 1:15 and Hebrews 9:14, explain repentance from dead works in your own words. Include what a person turns away from and whom they turn to.",
+        "marks": 3,
+        "minutes": "4",
+        "hint": "About 2–3 sentences."
+      },
+      {
+        "id": "q2",
+        "title": "Assurance of salvation",
+        "prompt": "Read 1 John 5:11–13. What gives a believer confidence that they have eternal life? Explain why changing feelings alone are not a reliable basis for assurance.",
+        "marks": 3,
+        "minutes": "4–5",
+        "hint": "About 2–3 sentences."
+      },
+      {
+        "id": "q3",
+        "title": "Kojo puts things right",
+        "prompt": "Kojo gave in to pressure and reported an unfinished task as complete. He now recognises that he lied. He feels ashamed and wants to put things right. Using Ephesians 4:25, suggest one corrective action and explain how it expresses repentance.",
+        "marks": 2,
+        "minutes": "4–5",
+        "hint": "About 2–3 sentences."
+      },
+      {
+        "id": "q4",
+        "title": "One practice for the week",
+        "prompt": "Choose one passage from this lesson and one action to practise this week. State when you will do it and how you will review it or seek support. You may use a fictional example.",
+        "marks": 2,
+        "minutes": "3–4",
+        "hint": "About 2–3 sentences. Private experiences need not be disclosed."
+      }
+    ]
+  },
+  {
+    "id": "session-02",
+    "chapter": "03",
+    "session": "02",
+    "title": "Faith Towards God",
+    "version": "0.1",
+    "durationMinutes": "15–20",
+    "totalMarks": 10,
+    "instructions": "Answer after teaching in your own words, using the NKJV. About 150–250 words in total is a guide. Use the submission route and deadline announced by your facilitator. Personal details may remain private.",
+    "questions": [
+      {
+        "id": "q1",
+        "title": "The meaning of faith",
+        "prompt": "Using Hebrews 11:1 and 11:6, explain faith towards God in your own words. What does a person who comes to God believe about Him?",
+        "marks": 3,
+        "minutes": "4–5",
+        "hint": "About 2–3 sentences."
+      },
+      {
+        "id": "q2",
+        "title": "Knowing the God we trust",
+        "prompt": "Choose one attribute of God discussed in the session. Explain its meaning and how it can shape an everyday choice. Include one relevant Scripture reference.",
+        "marks": 2,
+        "minutes": "3–4",
+        "hint": "About 2–3 sentences."
+      },
+      {
+        "id": "q3",
+        "title": "Kojo under pressure",
+        "prompt": "Kojo has corrected his false report. His supervisor now threatens to remove him from a project unless he records unfinished work as complete again. Kojo prays, but the pressure continues. Using Daniel 3:16–18, explain how he can trust God and suggest one faithful next step.",
+        "marks": 3,
+        "minutes": "5–6",
+        "hint": "About 3–4 sentences. You may imagine a school project instead."
+      },
+      {
+        "id": "q4",
+        "title": "One practice for the week",
+        "prompt": "Choose a passage from this lesson and a related action to practise this week. State when you will do it and how you will review it or seek support. You may use a fictional example.",
+        "marks": 2,
+        "minutes": "3–4",
+        "hint": "About 2–3 sentences. Private experiences need not be disclosed."
+      }
+    ]
+  },
+  {
+    "id": "session-03",
+    "chapter": "04",
+    "session": "03",
+    "chapterMeeting": 1,
+    "title": "Baptism into the Body of Christ",
+    "version": "0.1",
+    "durationMinutes": "15–20",
+    "totalMarks": 10,
+    "instructions": "Answer after teaching in your own words using the NKJV. About 150–250 words in total is a guide. Personal details may remain private. Follow the submission route and deadline announced by your facilitator.",
+    "questions": [
+      {
+        "id": "q1",
+        "title": "Explain",
+        "prompt": "Using 1 Corinthians 12:13, explain baptism into the Body of Christ and how a person responds to Christ.",
+        "marks": 3
+      },
+      {
+        "id": "q2",
+        "title": "Read and distinguish",
+        "prompt": "Using Ephesians 1:13–14, explain what the Spirit’s seal and guarantee mean for a believer.",
+        "marks": 2
+      },
+      {
+        "id": "q3",
+        "title": "Apply",
+        "prompt": "Kojo is new in the faith, has not spoken in tongues and has spoken angrily to a classmate. Explain why he should not judge belonging by tongues, and suggest a response that shows growing fruit.",
+        "marks": 3
+      },
+      {
+        "id": "q4",
+        "title": "Practise",
+        "prompt": "Choose one quality in Galatians 5:22–23 and a related action for this week. State when you will practise it and how you will review it.",
+        "marks": 2
+      }
+    ]
+  },
+  {
+    "id": "session-04",
+    "chapter": "04",
+    "session": "04",
+    "chapterMeeting": 2,
+    "title": "Water Baptism and Baptism of the Holy Spirit",
+    "version": "0.1",
+    "durationMinutes": "15–20",
+    "totalMarks": 10,
+    "instructions": "Answer after teaching in your own words using the NKJV. About 150–250 words in total is a guide. Personal details may remain private. Follow the submission route and deadline announced by your facilitator.",
+    "questions": [
+      {
+        "id": "q1",
+        "title": "Explain",
+        "prompt": "Using Romans 6:3–4, explain what water baptism signifies and how it relates to a believer’s daily life.",
+        "marks": 3
+      },
+      {
+        "id": "q2",
+        "title": "Read and distinguish",
+        "prompt": "Using Acts 1:8, explain the purpose of the baptism of the Holy Spirit.",
+        "marks": 2
+      },
+      {
+        "id": "q3",
+        "title": "Apply",
+        "prompt": "Kojo’s friend says that speaking in tongues proves a person cannot fall into sin. Explain a better response using Matthew 7:21–23 and the distinction between gifts and character.",
+        "marks": 3
+      },
+      {
+        "id": "q4",
+        "title": "Practise",
+        "prompt": "Choose one appropriate step in baptism preparation, prayer or witness. Include a lesson passage, a time and a way to review your action.",
+        "marks": 2
+      }
+    ]
+  },
+  {
+    "id": "session-05",
+    "chapter": "04",
+    "session": "05",
+    "chapterMeeting": 3,
+    "title": "Gifts of the Holy Spirit",
+    "version": "0.1",
+    "durationMinutes": "15–20",
+    "totalMarks": 10,
+    "instructions": "Answer after teaching in your own words using the NKJV. About 150–250 words in total is a guide. Personal details may remain private. Follow the submission route and deadline announced by your facilitator.",
+    "questions": [
+      {
+        "id": "q1",
+        "title": "Explain",
+        "prompt": "Using 1 Corinthians 12:7–11, explain who gives spiritual gifts, whom they benefit and how they are distributed.",
+        "marks": 3
+      },
+      {
+        "id": "q2",
+        "title": "Read and distinguish",
+        "prompt": "Name one gift from each of the three teaching groups and explain one of the gifts you name.",
+        "marks": 2
+      },
+      {
+        "id": "q3",
+        "title": "Apply",
+        "prompt": "Someone tells Kojo that a claimed prophetic instruction must never be questioned. Explain a response that values the Spirit’s work and uses discernment.",
+        "marks": 3
+      },
+      {
+        "id": "q4",
+        "title": "Practise",
+        "prompt": "Plan one act of service this week, with a relevant lesson passage, a time and a way to review whether it helped others.",
+        "marks": 2
+      }
+    ]
+  },
+  {
+    "id": "session-06",
+    "chapter": "04",
+    "session": "06",
+    "chapterMeeting": 4,
+    "title": "Bells and Pomegranates",
+    "version": "0.1",
+    "durationMinutes": "15–20",
+    "totalMarks": 10,
+    "instructions": "Answer after teaching in your own words using the NKJV. About 150–250 words in total is a guide. Personal details may remain private. Follow the submission route and deadline announced by your facilitator.",
+    "questions": [
+      {
+        "id": "q1",
+        "title": "Explain",
+        "prompt": "Explain what bells and pomegranates represent in the book’s illustration and how the illustration relates to gifts and character.",
+        "marks": 3
+      },
+      {
+        "id": "q2",
+        "title": "Read and distinguish",
+        "prompt": "After reading Exodus 28:31–35, name one detail stated in the passage and one later symbolic application made in this lesson.",
+        "marks": 2
+      },
+      {
+        "id": "q3",
+        "title": "Apply",
+        "prompt": "A gifted speaker humiliates a shy learner. Using 1 Corinthians 13:1–7, explain why this matters and propose a response that protects loving service.",
+        "marks": 3
+      },
+      {
+        "id": "q4",
+        "title": "Practise",
+        "prompt": "Choose a fruit quality to practise while serving this week. Give a specific action, time and way to receive feedback.",
+        "marks": 2
+      }
+    ]
+  },
+  {
+    "id": "session-07",
+    "chapter": "04",
+    "session": "07",
+    "chapterMeeting": 5,
+    "title": "Baptism of Suffering",
+    "version": "0.1",
+    "durationMinutes": "15–20",
+    "totalMarks": 10,
+    "instructions": "Answer after teaching in your own words using the NKJV. About 150–250 words in total is a guide. Personal details may remain private. Follow the submission route and deadline announced by your facilitator.",
+    "questions": [
+      {
+        "id": "q1",
+        "title": "Explain",
+        "prompt": "Using Matthew 20:22–28, explain baptism of suffering and distinguish Christ’s saving death from a believer’s suffering.",
+        "marks": 3
+      },
+      {
+        "id": "q2",
+        "title": "Read and distinguish",
+        "prompt": "Using 1 Peter 4:15–16, distinguish suffering for Christ from consequences of wrongdoing.",
+        "marks": 2
+      },
+      {
+        "id": "q3",
+        "title": "Apply",
+        "prompt": "Kojo loses an opportunity because he refuses dishonesty. Explain why he may seek support and why a better job next week cannot be guaranteed. Suggest one helpful response.",
+        "marks": 3
+      },
+      {
+        "id": "q4",
+        "title": "Practise",
+        "prompt": "Plan one way to support someone facing difficulty, with a lesson passage, time and review. You may use a fictional example and keep personal details private.",
+        "marks": 2
+      }
+    ]
+  },
+  {
+    "id": "session-08",
+    "chapter": "05",
+    "session": "08",
+    "chapterMeeting": 1,
+    "title": "Laying on of Hands",
+    "version": "0.1",
+    "durationMinutes": "15–20",
+    "totalMarks": 10,
+    "instructions": "Answer after teaching in your own words using the NKJV. About 150–250 words in total is a guide. Personal details may remain private. Follow the submission route and deadline announced by your facilitator.",
+    "questions": [
+      {
+        "id": "q1",
+        "title": "Explain",
+        "prompt": "Name three purposes of laying on of hands and give a fitting biblical example for each.",
+        "marks": 3
+      },
+      {
+        "id": "q2",
+        "title": "Read and distinguish",
+        "prompt": "Using Acts 13:1–3 or 2 Timothy 2:2, explain why preparation and accountable relationships matter in ministry.",
+        "marks": 2
+      },
+      {
+        "id": "q3",
+        "title": "Apply",
+        "prompt": "Kojo is offered a paid prayer that guarantees a healing gift. Explain how Acts 8:18–24 helps him respond, and suggest a responsible next step.",
+        "marks": 3
+      },
+      {
+        "id": "q4",
+        "title": "Practise",
+        "prompt": "Plan one step in prayer or mentorship this week. Include a relevant passage, an action, a time and a way to review it.",
+        "marks": 2
+      }
+    ]
+  },
+  {
+    "id": "session-09",
+    "chapter": "06",
+    "session": "09",
+    "chapterMeeting": 1,
+    "title": "The Resurrection of the Dead",
+    "version": "0.1",
+    "durationMinutes": "15–20",
+    "totalMarks": 10,
+    "instructions": "Answer after teaching in your own words using the NKJV. About 150–250 words in total is a guide. Personal details may remain private. Follow the submission route and deadline announced by your facilitator.",
+    "questions": [
+      {
+        "id": "q1",
+        "title": "Explain",
+        "prompt": "Explain how Lazarus’s return to life differs from the future resurrection of believers. Include what each means for death and bodily life.",
+        "marks": 3
+      },
+      {
+        "id": "q2",
+        "title": "Read and distinguish",
+        "prompt": "Using 1 Corinthians 15:12–20 or Philippians 3:20–21, explain how Christ’s resurrection grounds the believer’s hope.",
+        "marks": 2
+      },
+      {
+        "id": "q3",
+        "title": "Apply",
+        "prompt": "Kojo’s grieving friend is told to stop crying and to expect every illness to disappear immediately. Correct both claims and suggest one caring response.",
+        "marks": 3
+      },
+      {
+        "id": "q4",
+        "title": "Practise",
+        "prompt": "Plan an act of encouragement grounded in a lesson passage. Include a specific action, a time and a way to review it. You may use an imagined situation.",
+        "marks": 2
+      }
+    ]
+  },
+  {
+    "id": "session-10",
+    "chapter": "07",
+    "session": "10",
+    "chapterMeeting": 1,
+    "title": "Introduction and Bema Seat Judgement",
+    "version": "0.1",
+    "durationMinutes": "15–20",
+    "totalMarks": 10,
+    "instructions": "Answer after teaching in your own words using the NKJV. About 150–250 words in total is a guide. Personal details may remain private. Follow the submission route and deadline announced by your facilitator.",
+    "questions": [
+      {
+        "id": "q1",
+        "title": "Explain",
+        "prompt": "Explain eternal judgement and identify who appears at the Bema seat in the chapter’s teaching.",
+        "marks": 3
+      },
+      {
+        "id": "q2",
+        "title": "Read and distinguish",
+        "prompt": "Using Ephesians 2:8–10 and 1 Corinthians 3:14–15, distinguish salvation from rewards for service.",
+        "marks": 2
+      },
+      {
+        "id": "q3",
+        "title": "Apply",
+        "prompt": "Kojo wants to stop helping because nobody thanks him. Use Matthew 6:1–4 to explain the issue, suggest a faithful response and explain why public attention is an unreliable measure of service.",
+        "marks": 3
+      },
+      {
+        "id": "q4",
+        "title": "Practise",
+        "prompt": "Plan one step of repentance or faithful service this week. Include a passage, an action, a time and a way to review it.",
+        "marks": 2
+      }
+    ]
+  },
+  {
+    "id": "session-11",
+    "chapter": "07",
+    "session": "11",
+    "chapterMeeting": 2,
+    "title": "White Throne Judgement",
+    "version": "0.1",
+    "durationMinutes": "15–20",
+    "totalMarks": 10,
+    "instructions": "Answer after teaching in your own words using the NKJV. About 150–250 words in total is a guide. Personal details may remain private. Follow the submission route and deadline announced by your facilitator.",
+    "questions": [
+      {
+        "id": "q1",
+        "title": "Explain",
+        "prompt": "Using Revelation 20:11–15, describe who stands before the throne, what God judges and the outcome for those absent from the book of life.",
+        "marks": 3
+      },
+      {
+        "id": "q2",
+        "title": "Read and distinguish",
+        "prompt": "Distinguish the books of deeds from the book of life. Why can good works not buy salvation?",
+        "marks": 2
+      },
+      {
+        "id": "q3",
+        "title": "Apply",
+        "prompt": "Kojo hears that good deeds buy heaven and that a neighbour is certainly condemned. Give a biblical correction, a compassionate response and a reason to leave the final judgement to God.",
+        "marks": 3
+      },
+      {
+        "id": "q4",
+        "title": "Practise",
+        "prompt": "Plan a private spiritual reflection this week. Include a passage, one action, a time and a way to review it or seek support.",
+        "marks": 2
+      }
+    ]
+  },
+  {
+    "id": "session-12",
+    "chapter": "08",
+    "session": "12",
+    "chapterMeeting": 1,
+    "title": "Enlightenment and the Heavenly Gift",
+    "version": "0.1",
+    "durationMinutes": "15–20",
+    "totalMarks": 10,
+    "instructions": "Answer after teaching in your own words using the NKJV. About 150–250 words in total is a guide. Personal details may remain private. Follow the submission route and deadline announced by your facilitator.",
+    "questions": [
+      {
+        "id": "q1",
+        "title": "Explain",
+        "prompt": "Give three reasons why Christian experiences should be assessed by Scripture rather than treated as the final standard.",
+        "marks": 3
+      },
+      {
+        "id": "q2",
+        "title": "Read and distinguish",
+        "prompt": "Using Acts 9 or Ephesians 1:18, explain enlightenment and one way it differs from knowing religious information alone.",
+        "marks": 2
+      },
+      {
+        "id": "q3",
+        "title": "Apply",
+        "prompt": "Kojo doubts his quiet conversion after hearing a dramatic testimony. Use John 3:16 or Ephesians 2:8–10 to reassure him, explain what assurance rests on and suggest one next step.",
+        "marks": 3
+      },
+      {
+        "id": "q4",
+        "title": "Practise",
+        "prompt": "Plan one practice connecting Scripture with obedience this week. Name a passage, an action, a time and a way to review it.",
+        "marks": 2
+      }
+    ]
+  },
+  {
+    "id": "session-13",
+    "chapter": "08",
+    "session": "13",
+    "chapterMeeting": 2,
+    "title": "The Holy Spirit, God’s Word and the Powers of the Coming Age",
+    "version": "0.1",
+    "durationMinutes": "15–20",
+    "totalMarks": 10,
+    "instructions": "Answer after teaching in your own words using the NKJV. About 150–250 words in total is a guide. Personal details may remain private. Follow the submission route and deadline announced by your facilitator.",
+    "questions": [
+      {
+        "id": "q1",
+        "title": "Explain",
+        "prompt": "Explain the chapter’s three categories of the Spirit’s work and give one implication for daily character or fellowship with God.",
+        "marks": 3
+      },
+      {
+        "id": "q2",
+        "title": "Read and distinguish",
+        "prompt": "Using Acts 3:12–16 and 1 John 5:14–15, explain whose authority Christian ministry depends on and how that shapes prayer.",
+        "marks": 2
+      },
+      {
+        "id": "q3",
+        "title": "Apply",
+        "prompt": "Explain the difference between tasting the powers of the coming age now and their future fullness. Name one present example from the chapter and one future promise from Scripture.",
+        "marks": 3
+      },
+      {
+        "id": "q4",
+        "title": "Practise",
+        "prompt": "Plan one practice of fellowship with God or faithful service this week. Include a passage, an action, a time and a way to review it.",
+        "marks": 2
+      }
+    ]
+  },
+  {
+    "id": "session-14",
+    "chapter": "09",
+    "session": "14",
+    "chapterMeeting": 1,
+    "title": "The Irrecoverable Loss of the Apostate",
+    "version": "0.1",
+    "durationMinutes": "15–20",
+    "totalMarks": 10,
+    "instructions": "Answer after teaching in your own words using the NKJV. About 150–250 words in total is a guide. Personal details may remain private. Follow the submission route and deadline announced by your facilitator.",
+    "questions": [
+      {
+        "id": "q1",
+        "title": "Explain",
+        "prompt": "Explain what the author means by apostasy, how he connects it to the five Christian experiences, and one limit on using this framework to judge another person.",
+        "marks": 3
+      },
+      {
+        "id": "q2",
+        "title": "Read and distinguish",
+        "prompt": "Using Hebrews 6:4–12, explain one warning and one encouragement in the passage.",
+        "marks": 2
+      },
+      {
+        "id": "q3",
+        "title": "Apply",
+        "prompt": "Kojo wants to confess a lie but fears he is beyond forgiveness. Use 1 John 1:9–2:2 or Galatians 6:1 to explain a faithful response, including one practical next step.",
+        "marks": 3
+      },
+      {
+        "id": "q4",
+        "title": "Practise",
+        "prompt": "Plan one practice that supports persevering faith this week. Include a passage, an action, a time and a way to review it.",
+        "marks": 2
+      }
+    ]
+  },
+  {
+    "id": "session-15",
+    "chapter": "10",
+    "session": "15",
+    "chapterMeeting": 1,
+    "title": "The Higher Ground",
+    "version": "0.1",
+    "durationMinutes": "15–20",
+    "totalMarks": 10,
+    "instructions": "Answer after teaching in your own words using the NKJV. About 150–250 words in total is a guide. Personal details may remain private. Follow the submission route and deadline announced by your facilitator.",
+    "questions": [
+      {
+        "id": "q1",
+        "title": "Explain",
+        "prompt": "Using Psalm 24:3–6, explain the higher ground. Name the chapter’s five marks and give one everyday example of clean hands or a pure heart.",
+        "marks": 3
+      },
+      {
+        "id": "q2",
+        "title": "Read and distinguish",
+        "prompt": "Explain the chapter’s illustration of waiting and acting. Use Isaiah 40:28–31 to suggest one sustainable rhythm of renewal and service.",
+        "marks": 2
+      },
+      {
+        "id": "q3",
+        "title": "Apply",
+        "prompt": "Kojo thinks that many speaking invitations prove maturity, but he neglects prayer and refuses correction. Explain two weaknesses in his reasoning and suggest one faithful change.",
+        "marks": 3
+      },
+      {
+        "id": "q4",
+        "title": "Practise",
+        "prompt": "Plan one practice of friendship with God this week. Use John 15:12–17 or another relevant passage and include an action, a time and a way to review it.",
+        "marks": 2
+      }
+    ]
+  },
+  {
+    "id": "session-16",
+    "chapter": "11",
+    "session": "16",
+    "chapterMeeting": 1,
+    "title": "Come Up Higher",
+    "version": "0.1",
+    "durationMinutes": "15–20",
+    "totalMarks": 10,
+    "instructions": "Answer after teaching in your own words using the NKJV. About 150–250 words in total is a guide. Personal details may remain private. Follow the submission route and deadline announced by your facilitator.",
+    "questions": [
+      {
+        "id": "q1",
+        "title": "Explain",
+        "prompt": "Name the six foundations in Hebrews 6:1–3. Explain how building on them supports maturity and give one everyday application.",
+        "marks": 3
+      },
+      {
+        "id": "q2",
+        "title": "Read and distinguish",
+        "prompt": "Using Hebrews 6:9–12, explain how confidence in God and continued faithful response belong together.",
+        "marks": 2
+      },
+      {
+        "id": "q3",
+        "title": "Apply",
+        "prompt": "Kojo knows the doctrines but hides dishonesty and seeks a title instead of guidance. Apply two course teachings and suggest one practical next step.",
+        "marks": 3
+      },
+      {
+        "id": "q4",
+        "title": "Practise",
+        "prompt": "Write a one-month growth plan linked to a Bible passage and one foundation. Include a weekly practice, an agreed source of support and a review date.",
+        "marks": 2
+      }
+    ]
+  }
+]
