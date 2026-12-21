@@ -22,6 +22,10 @@ Database migrations 001–004 were applied in order. Migration 005 (`database/00
 
 `database/011_teacher_reviews.sql` (run after 010) gives every teacher and admin their own teaching review per session and meeting date (`fc_teaching_reviews`). The admin sees each teacher's review read-only, with their name, and can ask a question that the teacher answers on their Teaching review page (`fc_review_inbox`). Existing shared reviews are copied to the staff member named in them; `fc_reviews` is left untouched. `database/verify_011.sql` checks it and rolls back.
 
+## Marking audit trail (migration 012)
+
+`database/012_marking_trail.sql` (run after 011) adds `fc_marking_log`, an append-only log written by a trigger on `fc_responses`: started, submitted, marking draft saved, returned, revision requested, contested, reopened and accepted, each with the time and the person. The admin reads it on a learner's marking page through `fc_marking_trail`; teachers and learners cannot. Earlier work is filled in from the history kept on each response; marking drafts and reopen times from before 012 were never stored. `database/verify_012.sql` checks it and rolls back.
+
 ## Validation
 
 `npm test` verifies the original course/model regression cases. `npm run build` creates the three-file static deployment. `database/verify.sql` was run successfully in Supabase, using temporary test identities under the authenticated database role and rolling back all test data. It exercises release restrictions, learner isolation, private feedback and reviews, rubric bounds, stale writes, revisions and unenrolled-user rejection. Anonymous HTTP calls to tables and the catalogue returned 401/42501. Local browser QA verified the real sign-in screen.
