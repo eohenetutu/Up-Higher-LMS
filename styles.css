@@ -10,3 +10,8 @@ button.danger{background:#8e2345;color:white}
 .matrix{min-width:0;font-size:14px}.matrix th,.matrix td{padding:9px 7px;white-space:nowrap}.matrix td.cell{text-align:center;font-weight:700}.matrix td.counted{color:#395419;background:#f4f9e6}.matrix td.pending{color:var(--purple)}.matrix td.contested{color:#8e2345;background:#fbe3e9}.matrix td.waiting{color:var(--muted)}.matrix td.muted{font-weight:400}.matrix tr.dropped td{opacity:.7}.legend b{color:var(--ink)}
 @media(max-width:950px){.dash-grid{grid-template-columns:repeat(2,1fr)}}
 .dash-split .row-main{min-width:140px}.dash-split .row{flex-wrap:wrap}
+.assign{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}.assign label{margin:0;font-size:13px}.assign select{width:auto;min-width:200px;padding:7px 10px}
+.move-box{margin:8px 0 0}.move-box summary{font-size:14px}.move-form select{max-width:320px}
+.thread{list-style:none;padding:0;margin:8px 0 12px}.thread li{border-left:3px solid var(--lavender);padding-left:12px;margin-bottom:10px}.thread .response{margin:0}
+.review-read{margin:12px 0}.review-read dt{font-weight:700;font-size:14px;margin-top:12px}.review-read dd{margin:4px 0 0;white-space:pre-wrap}
+.note-form textarea{min-height:80px}
