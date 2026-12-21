@@ -38,6 +38,10 @@ Database migrations 001–004 were applied in order. Migration 005 (`database/00
 
 `database/015_learner_directory.sql` (run after 014) adds the admin-only **Learner directory**: a searchable table (name, date of birth, age, phone, email, teacher, attendance, total score) with a profile page for each learner. Dates of birth and phone numbers live in their own table, `fc_learner_details`, which no teacher view reads; `fc_directory` refuses everyone but the admin. Learners add their own under **My details**, and the admin can fill in or correct them. Archiving keeps them and permanent deletion removes them. Never commit real learner details: this repository is public. `database/verify_015.sql` checks it and rolls back.
 
+## Login activity (migration 016)
+
+`database/016_login_activity.sql` (run after 015) adds the admin-only **Login activity** page: when each learner was last on the portal, their visits, code sign-ins and approximate time, with a list of visits for each learner. While a learner has the portal on screen and has used it in the last five minutes, the page calls `fc_visit_beat` once a minute; the server's clock sets the times and one call adds at most 90 seconds. Only learners are logged, and no pages, device or location are stored. Learners are told on the sign-in page, in a notice on My progress, under My details and in the footer. Archiving keeps the log and permanent deletion removes it. `database/verify_016.sql` checks it and rolls back.
+
 ## Validation
 
 `npm test` verifies the original course/model regression cases. `npm run build` creates the three-file static deployment. `database/verify.sql` was run successfully in Supabase, using temporary test identities under the authenticated database role and rolling back all test data. It exercises release restrictions, learner isolation, private feedback and reviews, rubric bounds, stale writes, revisions and unenrolled-user rejection. Anonymous HTTP calls to tables and the catalogue returned 401/42501. Local browser QA verified the real sign-in screen.
