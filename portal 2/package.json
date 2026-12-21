@@ -1,1 +1,1 @@
-{"name":"dwc-foundclass-portal","private":true,"type":"module","scripts":{"build":"node scripts/build.mjs","test":"node model.test.mjs && node course.test.mjs"},"dependencies":{"@supabase/supabase-js":"2.120.0"},"devDependencies":{"esbuild":"0.25.12"}}
+{"name":"dwc-foundclass-portal","private":true,"type":"module","scripts":{"build":"node scripts/build.mjs","test":"node model.test.mjs && node course.test.mjs && node emails.test.mjs"},"dependencies":{"@supabase/supabase-js":"2.120.0"},"devDependencies":{"esbuild":"0.25.12"}}
