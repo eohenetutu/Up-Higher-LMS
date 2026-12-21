@@ -14,6 +14,10 @@ Database migrations 001–004 were applied in order. Migration 005 (`database/00
 
 `database/009_dashboards.sql` adds one read-only function, `fc_dashboard()`; run it once after 008. Learners land on **My progress**: running total, rank, sessions counted, attendance, the top 5 of the leaderboard and their own rank. Teachers and the admin land on **Dashboard**: the full leaderboard, a per-session summary and a learner-by-session score grid. Only scores the learner has accepted count towards totals and ranks; dropped learners leave the ranking but keep their records. `database/verify_009.sql` checks it and rolls back its test data.
 
+## Teacher assignment (migration 010)
+
+`database/010_assign_teachers.sql` adds `fc_members.teacher`. The admin assigns each learner to a teacher on the People page, or moves all of one teacher's learners at once. A teacher then sees and marks only their own learners (roster, session view, register, dashboard grid). Unassigned learners are visible to the admin only. Marks stay with the teacher who returned them. `fc_write` and `fc_manage` keep their earlier rules: 010 moves them to `fc_private.write_core` / `manage_core` behind a thin checking layer. `database/verify_010.sql` checks it and rolls back. The older `verify_008.sql` and `verify_009.sql` assume teachers see every learner, so run them only before 010.
+
 ## Validation
 
 `npm test` verifies the original course/model regression cases. `npm run build` creates the three-file static deployment. `database/verify.sql` was run successfully in Supabase, using temporary test identities under the authenticated database role and rolling back all test data. It exercises release restrictions, learner isolation, private feedback and reviews, rubric bounds, stale writes, revisions and unenrolled-user rejection. Anonymous HTTP calls to tables and the catalogue returned 401/42501. Local browser QA verified the real sign-in screen.
