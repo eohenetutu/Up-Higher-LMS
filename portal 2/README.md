@@ -26,6 +26,10 @@ Database migrations 001–004 were applied in order. Migration 005 (`database/00
 
 `database/012_marking_trail.sql` (run after 011) adds `fc_marking_log`, an append-only log written by a trigger on `fc_responses`: started, submitted, marking draft saved, returned, revision requested, contested, reopened and accepted, each with the time and the person. The admin reads it on a learner's marking page through `fc_marking_trail`; teachers and learners cannot. Earlier work is filled in from the history kept on each response; marking drafts and reopen times from before 012 were never stored. `database/verify_012.sql` checks it and rolls back.
 
+## Archive or delete a learner (migration 013)
+
+`database/013_archive_or_delete.sql` (run after 012) gives the admin two ways to drop a learner on the People page. **Drop and archive** (`drop_learner`, unchanged since 006) stops access, keeps every record, and can be reversed with Reinstate. **Drop totally** (`delete_learner`) permanently deletes the learner's profile, responses, marks, marking trail, attendance rows, selected releases and sign-in account; the admin must type the learner's email address to confirm. An archived learner can also be deleted later. Text a teacher typed in a teaching review is not searched. `database/verify_013.sql` checks it and rolls back.
+
 ## Validation
 
 `npm test` verifies the original course/model regression cases. `npm run build` creates the three-file static deployment. `database/verify.sql` was run successfully in Supabase, using temporary test identities under the authenticated database role and rolling back all test data. It exercises release restrictions, learner isolation, private feedback and reviews, rubric bounds, stale writes, revisions and unenrolled-user rejection. Anonymous HTTP calls to tables and the catalogue returned 401/42501. Local browser QA verified the real sign-in screen.
