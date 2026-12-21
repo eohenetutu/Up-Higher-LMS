@@ -56,11 +56,17 @@ While an assignment is open, a learner's answers save two seconds after they sto
 
 ## Backup (migration 019)
 
-`database/019_backup.sql` (run after 018) adds the admin-only **Backup** page: a JSON backup of every portal record, a CSV of answers, marks and attendance for reading, and a restore that first shows what is missing. Restoring only adds missing records; it never changes or removes existing ones. Uploaded course files and sign-in accounts are not in the backup (an account is made again at the next sign-in). After losing the whole database, run 001-020 on a new project, sign in as the admin and restore the file. A new table must be added to `fc_backup` and `fc_private.put_back`. Never commit a backup: this repository is public. `database/verify_019.sql` checks it and rolls back.
+`database/019_backup.sql` (run after 018) adds the admin-only **Backup** page: a JSON backup of every portal record, a CSV of answers, marks and attendance for reading, and a restore that first shows what is missing. Restoring only adds missing records; it never changes or removes existing ones. Uploaded course files and sign-in accounts are not in the backup (an account is made again at the next sign-in). After losing the whole database, run 001-021 on a new project, sign in as the admin and restore the file. A new table must be added to `fc_backup` and `fc_private.put_back`. Never commit a backup: this repository is public. `database/verify_019.sql` checks it and rolls back.
 
 ## Marking guide (migration 020)
 
 `database/020_marking_guides.sql` (run after 019) adds `fc_marking_guides`, one marking rubric per session, shown beside each answer on the marking page. Only teachers and the admin can read it, through `fc_marking_guide`; learners are refused and nothing they load contains it. The rubric text is loaded by a private script and must never be committed: this repository is public. Run the SQL before publishing the page, because the portal calls `fc_marking_guide` whenever staff open a session. The backup includes the guides, and backups taken before 020 still restore. Each guide is JSON: `general` and `afterwards` (lists of notes) and `questions` (four of `marks`, `criteria`, `answer`, `notes`). `database/verify_020.sql` checks it and rolls back.
+
+## Reminder emails (migration 021)
+
+`database/021_emails.sql` (run after 020) adds the admin-only **Reminder emails** page and four learner emails: welcome, assignment open, deadline near (last 24 hours, only if not handed in) and feedback ready (without the marks). They start switched off, and the admin must send a test before turning them on. Turning them on does not email about assignments already open or feedback already returned. Every five minutes the database (`pg_cron`) looks for emails that are due and calls the Supabase Edge Function `class-emails` (`functions/class-emails/index.ts`), which sends them through the class Gmail. Nothing goes out between 9 pm and 7 am Ghana time, and each email is recorded so that it goes once. The email log is not in the backup, and restoring records emails nobody about old work.
+
+To set up: run the SQL; create the function `class-emails` in Supabase with **Verify JWT off**; add the function secrets `GMAIL_USER` and `GMAIL_APP_PASSWORD` (a Google app password, which needs 2-Step Verification); publish the page; then send a test. Never commit the app password or a learner's address: this repository is public. `database/verify_021.sql` checks the database part and rolls back, and `npm test` checks the emails' wording and error handling.
 
 ## Validation
 
