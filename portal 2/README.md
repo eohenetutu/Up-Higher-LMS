@@ -34,6 +34,10 @@ Database migrations 001–004 were applied in order. Migration 005 (`database/00
 
 `database/014_course_content.sql` (run after 013) adds the **Course content** page. The admin uploads PDF, Word or PowerPoint files (up to 50 MB) for each session, for learners or for teachers only. Any teacher or the admin opens a session's content to the class. A learner can see and download the files only once marked present, late or excused at any meeting of that session; absent or not yet marked means locked. Files sit in the private Supabase Storage bucket `course-content`, whose policies apply the same rule, so do not commit course files to this public repository. `database/verify_014.sql` checks it and rolls back.
 
+## Learner directory (migration 015)
+
+`database/015_learner_directory.sql` (run after 014) adds the admin-only **Learner directory**: a searchable table (name, date of birth, age, phone, email, teacher, attendance, total score) with a profile page for each learner. Dates of birth and phone numbers live in their own table, `fc_learner_details`, which no teacher view reads; `fc_directory` refuses everyone but the admin. Learners add their own under **My details**, and the admin can fill in or correct them. Archiving keeps them and permanent deletion removes them. Never commit real learner details: this repository is public. `database/verify_015.sql` checks it and rolls back.
+
 ## Validation
 
 `npm test` verifies the original course/model regression cases. `npm run build` creates the three-file static deployment. `database/verify.sql` was run successfully in Supabase, using temporary test identities under the authenticated database role and rolling back all test data. It exercises release restrictions, learner isolation, private feedback and reviews, rubric bounds, stale writes, revisions and unenrolled-user rejection. Anonymous HTTP calls to tables and the catalogue returned 401/42501. Local browser QA verified the real sign-in screen.
