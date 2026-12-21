@@ -18,6 +18,10 @@ Database migrations 001–004 were applied in order. Migration 005 (`database/00
 
 `database/010_assign_teachers.sql` adds `fc_members.teacher`. The admin assigns each learner to a teacher on the People page, or moves all of one teacher's learners at once. A teacher then sees and marks only their own learners (roster, session view, register, dashboard grid). Unassigned learners are visible to the admin only. Marks stay with the teacher who returned them. `fc_write` and `fc_manage` keep their earlier rules: 010 moves them to `fc_private.write_core` / `manage_core` behind a thin checking layer. `database/verify_010.sql` checks it and rolls back. The older `verify_008.sql` and `verify_009.sql` assume teachers see every learner, so run them only before 010.
 
+## Teaching reviews per teacher (migration 011)
+
+`database/011_teacher_reviews.sql` (run after 010) gives every teacher and admin their own teaching review per session and meeting date (`fc_teaching_reviews`). The admin sees each teacher's review read-only, with their name, and can ask a question that the teacher answers on their Teaching review page (`fc_review_inbox`). Existing shared reviews are copied to the staff member named in them; `fc_reviews` is left untouched. `database/verify_011.sql` checks it and rolls back.
+
 ## Validation
 
 `npm test` verifies the original course/model regression cases. `npm run build` creates the three-file static deployment. `database/verify.sql` was run successfully in Supabase, using temporary test identities under the authenticated database role and rolling back all test data. It exercises release restrictions, learner isolation, private feedback and reviews, rubric bounds, stale writes, revisions and unenrolled-user rejection. Anonymous HTTP calls to tables and the catalogue returned 401/42501. Local browser QA verified the real sign-in screen.
