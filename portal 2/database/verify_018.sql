@@ -9,7 +9,7 @@ insert into auth.users(id,email,email_confirmed_at,role,aud,created_at,updated_a
  select ('18000000-0000-4000-8000-00000000000'||n)::uuid,e,now(),'authenticated','authenticated',now(),now()
  from (values (1,'fc18-admin@example.invalid'),(2,'fc18-t@example.invalid'),(3,'fc18-a@example.invalid'),(4,'fc18-out@example.invalid')) v(n,e);
 insert into public.fc_members(email,name,role,active) values ('fc18-admin@example.invalid','Test admin','admin',true),('fc18-t@example.invalid','Tee','teacher',true),('fc18-a@example.invalid','Ama','learner',true);
-delete from public.fc_class;
+delete from public.fc_class where id;
 -- The date arithmetic, at fixed times. 2 January 2027 is a Saturday (day 6).
 do $$ declare c public.fc_class; begin
  c.usual_day:=6;c.usual_time:='16:00';c.next_mode:='usual';

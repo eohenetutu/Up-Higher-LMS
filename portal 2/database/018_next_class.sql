@@ -77,7 +77,7 @@ begin
  if length(c.note)>300 then raise exception 'Keep the message to 300 characters';end if;
  -- A message belongs to the class it was written for and disappears after it.
  c.note_until:=case when c.note is not null then fc_private.next_class(c,now())+interval '90 minutes' end;
- delete from public.fc_class;
+ delete from public.fc_class where id; -- Supabase refuses a DELETE without WHERE from signed-in users
  insert into public.fc_class select c.*;
  return public.fc_next_class();
 end $$;
