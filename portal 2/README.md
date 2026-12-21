@@ -30,6 +30,10 @@ Database migrations 001–004 were applied in order. Migration 005 (`database/00
 
 `database/013_archive_or_delete.sql` (run after 012) gives the admin two ways to drop a learner on the People page. **Drop and archive** (`drop_learner`, unchanged since 006) stops access, keeps every record, and can be reversed with Reinstate. **Drop totally** (`delete_learner`) permanently deletes the learner's profile, responses, marks, marking trail, attendance rows, selected releases and sign-in account; the admin must type the learner's email address to confirm. An archived learner can also be deleted later. Text a teacher typed in a teaching review is not searched. `database/verify_013.sql` checks it and rolls back.
 
+## Course content (migration 014)
+
+`database/014_course_content.sql` (run after 013) adds the **Course content** page. The admin uploads PDF, Word or PowerPoint files (up to 50 MB) for each session, for learners or for teachers only. Any teacher or the admin opens a session's content to the class. A learner can see and download the files only once marked present, late or excused at any meeting of that session; absent or not yet marked means locked. Files sit in the private Supabase Storage bucket `course-content`, whose policies apply the same rule, so do not commit course files to this public repository. `database/verify_014.sql` checks it and rolls back.
+
 ## Validation
 
 `npm test` verifies the original course/model regression cases. `npm run build` creates the three-file static deployment. `database/verify.sql` was run successfully in Supabase, using temporary test identities under the authenticated database role and rolling back all test data. It exercises release restrictions, learner isolation, private feedback and reviews, rubric bounds, stale writes, revisions and unenrolled-user rejection. Anonymous HTTP calls to tables and the catalogue returned 401/42501. Local browser QA verified the real sign-in screen.
