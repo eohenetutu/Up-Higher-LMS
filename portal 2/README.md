@@ -46,6 +46,18 @@ Database migrations 001–004 were applied in order. Migration 005 (`database/00
 
 `database/017_feedback_box.sql` (run after 016) adds a **Give feedback** button at the bottom right for learners and teachers: a free text box with an optional bug, suggestion or question label. It is about the portal or the class, separate from marking feedback and teaching-review questions. Everything goes to the admin's **Feedback box** page, where the admin replies, assigns it to a teacher or another learner to answer, or marks it as done. Only the writer, the admin and the person it is assigned to now can see it. Learners never see each other's names in it, or the name of a teacher who wrote it; teachers and the admin see names. Each person can send 20 a day. Archiving a learner keeps their feedback and permanent deletion removes it. Run the SQL before publishing the page: the portal calls `fc_feedback` when it loads. `database/verify_017.sql` checks it and rolls back.
 
+## Automatic saving of answers
+
+While an assignment is open, a learner's answers save two seconds after they stop typing, at least every 15 seconds while they type, and when they leave the page. Until the server has them, a copy stays in that browser (`fc-answers:` in local storage); it is put back the next time the assignment opens and removed once saved or on signing out. If the assignment changed on another device in the meantime, nothing is overwritten and the unsaved text is shown to copy.
+
+## Next class (migration 018)
+
+`database/018_next_class.sql` (run after 017) adds the **Next class** card with the Google Meet link. The admin sets the usual weekday, time and link on the Dashboard; the date moves on by itself. One class can be moved, or marked as to be confirmed. Everyone enrolled can read it. Run the SQL before publishing the page: the portal calls `fc_next_class` when it loads. `database/verify_018.sql` checks it and rolls back.
+
+## Backup (migration 019)
+
+`database/019_backup.sql` (run after 018) adds the admin-only **Backup** page: a JSON backup of every portal record, a CSV of answers, marks and attendance for reading, and a restore that first shows what is missing. Restoring only adds missing records; it never changes or removes existing ones. Uploaded course files and sign-in accounts are not in the backup (an account is made again at the next sign-in). After losing the whole database, run 001-019 on a new project, sign in as the admin and restore the file. A new table must be added to `fc_backup` and `fc_private.put_back`. Never commit a backup: this repository is public. `database/verify_019.sql` checks it and rolls back.
+
 ## Validation
 
 `npm test` verifies the original course/model regression cases. `npm run build` creates the three-file static deployment. `database/verify.sql` was run successfully in Supabase, using temporary test identities under the authenticated database role and rolling back all test data. It exercises release restrictions, learner isolation, private feedback and reviews, rubric bounds, stale writes, revisions and unenrolled-user rejection. Anonymous HTTP calls to tables and the catalogue returned 401/42501. Local browser QA verified the real sign-in screen.
