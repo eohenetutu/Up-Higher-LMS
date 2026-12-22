@@ -6,7 +6,8 @@ const out=await build({entryPoints:['functions/class-emails/index.ts'],bundle:tr
 const {compose,run}=await import('data:text/javascript;base64,'+Buffer.from(out.outputFiles[0].text).toString('base64'));
 const item={session:'02',title:'Faith <Towards> God',dueAt:'2027-01-09T18:00:00Z',revise:false},base={to:'ama@example.invalid',name:'Ama <b>',test:false,items:[item]};
 for(const kind of ['welcome','opened','due','feedback']){const m=compose({...base,kind});assert.ok(m.subject&&m.text.includes('Hello Ama <b>,')&&m.html.includes('Ama &lt;b&gt;')&&!m.html.includes('<b>')&&!/undefined|null/.test(m.text+m.subject),kind);}
-assert.match(compose({...base,kind:'opened'}).text,/Saturday,? 9 January/);
+for(const kind of ['opened','due']){const m=compose({...base,kind});assert.match(m.text,/\n\nDue date: Saturday,? 9 January at 18:00 \(Ghana time\)\n\n/);assert.match(m.html,/<strong>Due date: /);}
+assert.doesNotMatch(compose({...base,kind:'opened',items:[{...item,dueAt:null}]}).text,/Due date/);
 assert.match(compose({...base,kind:'opened',items:[item,{...item,session:'03',title:'Water'}]}).subject,/^2 assignments/);
 assert.match(compose({...base,kind:'feedback',items:[{...item,revise:true}]}).subject,/revise/);
 assert.match(compose({...base,kind:'due',test:true}).subject,/^\[Test\]/);
